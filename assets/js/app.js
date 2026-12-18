@@ -364,8 +364,8 @@
         '<div class="tb-card panel mb-3"><h5 class="mb-0 fs-6">Daftar jenis perawatan</h5><p class="small text-muted mb-3" id="jCount"></p>' +
         '<div class="input-icon mb-3" style="max-width:380px"><i class="bi bi-search"></i><input class="form-control" id="jQ" placeholder="Cari jenis perawatan..." value="' + esc(ui.jenis.q) + '"></div>' +
         '<div id="results"></div></div>' +
-        '<div class="row g-3"><div class="col-md-6"><div class="tb-card panel"><i class="bi bi-droplet" style="color:var(--tb-600)"></i><h6 class="mt-2 mb-1">Sesuaikan kebutuhan</h6><p class="small text-muted mb-0">Setiap tanaman membutuhkan frekuensi perawatan yang berbeda.</p></div></div>' +
-        '<div class="col-md-6"><div class="tb-card panel"><i class="bi bi-journal-text" style="color:var(--tb-600)"></i><h6 class="mt-2 mb-1">Catat secara rutin</h6><p class="small text-muted mb-0">Tambahkan jenis perawatan pada setiap aktivitas yang dilakukan.</p></div></div></div>';
+        '<div class="row g-3"><div class="col-md-6"><div class="tb-card panel"><i class="bi bi-droplet" style="color:var(--tb-600)"></i><h6 class="mt-2 mb-1">Beri nama yang jelas</h6><p class="small text-muted mb-0">Gunakan nama singkat seperti Penyiraman atau Pemupukan, lalu jelaskan caranya di kolom deskripsi.</p></div></div>' +
+        '<div class="col-md-6"><div class="tb-card panel"><i class="bi bi-journal-text" style="color:var(--tb-600)"></i><h6 class="mt-2 mb-1">Jenis yang sudah dipakai</h6><p class="small text-muted mb-0">Jenis perawatan yang sudah dipakai di catatan tidak bisa dihapus. Ubah namanya lewat tombol edit.</p></div></div></div>';
     },
     results: function () {
       var s = ui.jenis, q = s.q.toLowerCase();
@@ -532,8 +532,7 @@
     html: function () {
       var s = ui.rekap;
       return '<div class="page-head"><div><h1>Rekap &amp; Laporan</h1><p>Lihat ringkasan kebun dan aktivitas perawatan dalam satu laporan.</p></div>' +
-        '<div class="d-flex gap-2 no-print"><button class="btn btn-outline-tb" data-action="export-pdf"><i class="bi bi-file-earmark-pdf me-1"></i>Ekspor PDF</button>' +
-        '<button class="btn btn-primary" data-action="export-xls"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Ekspor Excel</button></div></div>' +
+        '<div class="d-flex gap-2 no-print"><button class="btn btn-outline-tb" data-action="export-pdf"><i class="bi bi-file-earmark-pdf me-1"></i>Ekspor PDF</button></div></div>' +
         '<div class="row g-2 align-items-end mb-3 no-print"><div class="col-md-3"><label class="form-label" for="pMonth">Periode</label><input type="month" class="form-control" id="pMonth" value="' + esc(s.month) + '"></div>' +
         '<div class="col-md-4"><label class="form-label" for="pCat">Kategori</label><select class="form-select" id="pCat">' + options(D.categories, 'id', 'name', s.cat, 'Semua kategori') + '</select></div>' +
         '<div class="col-md-2"><button class="btn btn-primary w-100" data-action="apply-rekap"><i class="bi bi-funnel me-1"></i>Tampilkan</button></div></div>' +
@@ -827,16 +826,6 @@
       ui.rekap.applied = { month: ui.rekap.month, cat: ui.rekap.cat }; pages.rekap.results();
     },
     'export-pdf': function () { window.print(); },
-    'export-xls': function () {
-      var r = rekapData();
-      var rows = [['Rekap Tumbuloka'], ['Periode', monthLabel(r.a.month)], ['Kategori', r.a.cat ? catName(r.a.cat) : 'Semua kategori'], [],
-        ['Total tanaman', r.plants.length], ['Aktivitas', r.logs.length], ['Sehat', r.sehat], ['Perlu perawatan', r.need], [], ['Jenis perawatan', 'Jumlah']];
-      r.perType.forEach(function (t) { rows.push([t.name, t.count]); });
-      rows.push([], ['Tanggal', 'Tanaman', 'Jenis perawatan', 'Catatan']);
-      sortLogs(r.logs, 'desc').forEach(function (l) { rows.push([l.date, plantName(l.plantId), typeName(l.typeId), l.note]); });
-      downloadCSV('rekap-tumbuloka-' + (r.a.month || 'semua') + '.csv', rows);
-      toast('Rekap diunduh sebagai CSV (dapat dibuka di Excel).');
-    },
 
     'apply-filter': function () {
       var s = ui.filter;
